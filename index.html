@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HPM Sales Fun Futsal</title>
+<meta name="claude:search" content="Halaman hari pertandingan futsal internal: Team Hitam lawan Team Putih, enam pemain per tim, dua babak 20 menit. Ada hitung mundur besar ke kick-off dan tiap sesi, papan skor dengan timer, selebrasi gol beranimasi dengan konfeti, pencatat gol per pemain, top skor dan jadwal. Mirip papan skor stadion di bawah lampu sorot, dengan menu unduh hasil sebagai gambar, CSV atau teks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: matchday energy under floodlights, short and loud
+   IDEA: the stadium LED scoreboard + countdown clock at kick-off
+   PICTURE: night pitch with sweeping floodlights, giant countdown, then the scoreboard
+   COLOUR+TYPE: night black, chalk white, one sharp red; Barlow Condensed numerals + Inter
+   LAYOUT: hero countdown, scoreboard, tap-to-score rosters, schedule with hanging times */
+:root{color-scheme:light dark;--bg:light-dark(#f2f2ef,#0c0d0e);--ink:light-dark(#111,#f1f1ee);--mut:light-dark(#62646a,#9a9ca2);--card:light-dark(#fff,#17191b);--line:light-dark(#dcdcd6,#2a2c2f);--blk:#0b0c0e;--wht:#f7f7f3;--red:#e2231a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.5vw,48px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto;position:relative}
+h1,h2,.num{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:32px;margin-bottom:14px}
+button{font:600 15px Inter,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;cursor:pointer;transition:transform .12s}
+button:active{transform:scale(.95)}button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.rise{animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:radial-gradient(120% 80% at 50% 0%,#1d2a22 0%,#0b0c0e 60%);color:var(--wht);overflow:hidden;position:relative;padding-bottom:28px}
+.pitch{position:absolute;inset:auto 0 0 0;height:70%;opacity:.22;pointer-events:none}
+.beam{position:absolute;top:-30%;width:38%;height:160%;background:linear-gradient(180deg,rgba(255,255,240,.28),transparent 70%);filter:blur(18px);transform-origin:50% 0;pointer-events:none;mix-blend-mode:screen}
+.beam.l{left:-6%;animation:swl 7s ease-in-out infinite alternate}.beam.r{right:-6%;animation:swr 8s ease-in-out infinite alternate}
+@keyframes swl{from{transform:rotate(-28deg)}to{transform:rotate(-8deg)}}@keyframes swr{from{transform:rotate(28deg)}to{transform:rotate(8deg)}}
+.hd{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:16px}
+.logo{width:84px;height:64px;display:grid;place-items:center;flex:none;animation:glow 3s ease-in-out infinite}
+.logo img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 0 10px rgba(255,255,255,.35))}
+@keyframes glow{50%{transform:translateY(-3px);filter:drop-shadow(0 0 14px rgba(226,35,26,.6))}}
+.hd h1{font-size:clamp(32px,5vw,52px);text-wrap:balance}
+.hd p{margin:2px 0 0;color:#b9bbc0}
+.live{display:flex;align-items:center;gap:10px;font-weight:600;background:rgba(255,255,255,.08);border-radius:999px;padding:8px 16px;backdrop-filter:blur(4px)}
+.dot{width:10px;height:10px;border-radius:50%;background:#666;flex:none}.dot.on{background:var(--red);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.cd{text-align:center;margin:clamp(24px,5vw,56px) 0 clamp(20px,4vw,40px)}
+.cd .lab{font-weight:600;color:#cfd1d4;margin-bottom:10px;font-size:17px}
+.segs{display:flex;justify-content:center;gap:clamp(8px,2vw,20px)}
+.seg{background:rgba(0,0,0,.45);border:1px solid #2d3033;border-radius:16px;padding:10px clamp(10px,2.4vw,26px) 8px;min-width:clamp(78px,15vw,150px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 20px 40px rgba(0,0,0,.4)}
+.seg .num{font-size:clamp(56px,11vw,128px);display:block;font-variant-numeric:tabular-nums;text-shadow:0 0 24px rgba(226,35,26,.45)}
+.seg small{color:#9a9ca2;font-size:13px}
+.seg .num.tick{animation:tk .35s ease-out}
+@keyframes tk{from{transform:translateY(-10%);opacity:.4}}
+.cd.hot .seg .num{color:#ff5a4f}
+.board{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);border-radius:18px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.side{padding:clamp(16px,3vw,32px);text-align:center}
+.side.b{background:#000;color:var(--wht)}.side.w{background:var(--wht);color:var(--blk)}
+.nm{font:800 clamp(22px,3vw,32px)/1 "Barlow Condensed",sans-serif}
+.score{font-size:clamp(88px,15vw,168px);line-height:.9;margin:8px 0;display:inline-block}
+.score.bump{animation:bump .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.35);color:var(--red)}100%{transform:scale(1)}}
+.adj{display:flex;gap:8px;justify-content:center}
+.side.b button{background:#1b1c1e;color:#fff;border-color:#333}.side.w button{background:#fff;color:#111;border-color:#d5d5cf}
+.mid{background:var(--red);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:16px clamp(12px,2.5vw,28px);gap:8px}
+.clock{font-size:clamp(48px,8vw,84px);font-variant-numeric:tabular-nums}
+.clock.last{animation:pulse .5s infinite}
+.mid small{font-weight:600;opacity:.92;text-align:center}
+.mid .ctl{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.mid button{background:rgba(0,0,0,.25);color:#fff;border:0;min-width:44px}
+.tabs{display:flex;gap:8px;margin:18px 0 0;flex-wrap:wrap}
+.tabs button{background:transparent;color:var(--wht);border-color:#3a3c40}
+.tabs button[aria-pressed=true]{background:var(--wht);color:var(--blk)}
+.note{font-size:13px;color:#9a9ca2;margin:10px 0 0}
+@media(max-width:600px){.board{grid-template-columns:1fr 1fr}.mid{grid-column:1/-1;order:-1}.logo{width:72px;height:54px}}
+</style>
+<section class="band hero">
+  <div class="beam l"></div><div class="beam r"></div>
+  <svg class="pitch" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3"><rect x="40" y="20" width="920" height="370"/><line x1="500" y1="20" x2="500" y2="390"/><circle cx="500" cy="205" r="70"/><path d="M40 120 h110 a85 85 0 0 1 0 170 h-110"/><path d="M960 120 h-110 a85 85 0 0 0 0 170 h110"/></g></svg>
+  <div class="wrap">
+    <div class="hd rise">
+      <div class="brand">
+        <div class="logo"><img src="logo.png" alt="Honda" id="logoImg"></div>
+        <div><h1>HPM Sales Fun Futsal</h1><p>Kamis, 10 Desember 2026 · 19.00–20.00 WIB</p></div>
+      </div>
+      <div class="live"><span class="dot" id="dot"></span><span id="phase">Memuat…</span></div>
+    </div>
+    <div class="cd rise" id="cd" style="animation-delay:.12s">
+      <div class="lab" id="cdLab">Menuju kick-off</div>
+      <div class="segs"><div class="seg"><span class="num" id="cH">00</span><small>jam</small></div><div class="seg"><span class="num" id="cM">00</span><small>menit</small></div><div class="seg"><span class="num" id="cS">00</span><small>detik</small></div></div>
+    </div>
+    <div class="board rise" style="animation-delay:.24s">
+      <div class="side b"><div class="nm">TEAM HITAM</div><div class="num score" id="sB">0</div>
+        <div class="adj"><button data-adj="H,-1" aria-label="Kurangi gol Hitam">−</button><button data-adj="H,1">+ Gol</button></div></div>
+      <div class="mid"><small id="mLabel">Match 1</small><div class="num clock" id="clock">20:00</div>
+        <div class="ctl"><button id="play">▶ Kick-off</button><button id="rst" aria-label="Reset timer">↺</button><button id="snd" aria-label="Suara">🔊</button></div>
+        <small id="agg"></small></div>
+      <div class="side w"><div class="nm">TEAM PUTIH</div><div class="num score" id="sW">0</div>
+        <div class="adj"><button data-adj="P,-1" aria-label="Kurangi gol Putih">−</button><button data-adj="P,1">+ Gol</button></div></div>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <p class="note">Ketuk nama pemain untuk mencatat gol. Data tersimpan di browser ini saja.</p>
+  </div>
+</section>
+
+<style>
+.teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.team{border-radius:16px;padding:18px;border:1px solid var(--line)}
+.team.b{background:var(--blk);color:var(--wht);border-color:#000}.team.w{background:var(--wht);color:var(--blk)}
+.team h3{font:800 26px/1 "Barlow Condensed",sans-serif;margin:0 0 12px;display:flex;justify-content:space-between}
+.pl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pl button{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;width:100%;transition:transform .15s,box-shadow .15s}
+.pl button:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.team.b .pl button{background:#1d1e21;color:#fff;border-color:#2f3134}.team.w .pl button{background:#fff;color:#111;border-color:#d8d8d2}
+.pl b{font:800 13px Inter;background:var(--red);color:#fff;border-radius:999px;padding:2px 8px}
+.log{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.log ol{list-style:none;margin:0;padding:0}
+.log li{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);animation:up .4s both}
+.log li:first-child{border-top:0}
+.chip{font:600 12px Inter;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.chip.H{background:#111;color:#fff}.chip.P{background:#fff;color:#111;border:1px solid #ccc}
+.log .t{font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap}
+.log .x{margin-left:auto;min-height:36px;padding:0 10px}
+.empty{color:var(--mut);margin:0}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+@media(max-width:700px){.teams{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Pembagian tim</h2>
+  <div class="teams" id="teams"></div>
+  <div class="log"><div class="row"><h2 style="font-size:24px;margin:0">Catatan gol · <span id="logM">Match 1</span></h2><button id="undo">Batalkan terakhir</button></div><ol id="log"></ol></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}
+.sched{list-style:none;margin:0;padding:0}
+.sched li{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 12px;border-top:1px solid var(--line);border-radius:10px;transition:background .4s}
+.sched .tm{font:800 22px "Barlow Condensed",sans-serif;white-space:nowrap}
+.sched .ds{font-weight:600}.sched .ds small{display:block;font-weight:400;color:var(--mut)}
+.sched .du{color:var(--mut);white-space:nowrap;font-size:14px}
+.sched li.now{background:var(--red);color:#fff;border-color:transparent;box-shadow:0 10px 30px rgba(226,35,26,.35)}
+.sched li.now small,.sched li.now .du{color:#ffe1df}
+.sched li.done{opacity:.5}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);width:0;transition:width 1s}
+.tops{list-style:none;margin:0;padding:0}
+.tops li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.tops .r{font:800 22px "Barlow Condensed";width:1.4em;color:var(--red)}
+.tops .g{margin-left:auto;font:800 24px "Barlow Condensed"}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.dl{margin-top:22px;padding:16px;border-radius:16px;background:var(--blk);color:var(--wht)}
+.dl h3{font:800 24px/1 "Barlow Condensed",sans-serif;margin:0}
+.dl button{background:#1d1e21;color:#fff;border-color:#333}.dl button:hover{background:var(--red);border-color:var(--red)}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+@media(max-width:480px){.sched li{grid-template-columns:5.6em minmax(0,1fr)}.sched .du{grid-column:2}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div><h2>Bagan pertandingan</h2><ol class="sched" id="sched"></ol><div class="bar"><i id="prog"></i></div></div>
+  <div><h2>Top skor</h2><ol class="tops" id="tops"></ol>
+    <div class="dl" id="dl"><h3>Download hasil</h3><div class="act" style="margin-top:8px"><button data-dl="png">Gambar hasil (PNG)</button><button data-dl="csv">Catatan gol (CSV)</button><button data-dl="txt">Rekap teks (TXT)</button></div></div>
+    <div class="act"><button id="copy">Salin hasil</button><button id="reset">Reset semua skor</button></div>
+    <p class="empty" id="msg" style="margin-top:8px;font-size:14px"></p></div>
+</div></section>
+
+<style>
+.ov{position:fixed;inset:0;z-index:50;display:none;place-items:center;text-align:center;cursor:pointer;overflow:hidden}
+.ov.show{display:grid;animation:fl .5s ease-out}
+.ov.H{background:radial-gradient(circle,#2a0d0b,#000 70%);color:#fff}.ov.P{background:radial-gradient(circle,#fff,#e9e6df 70%);color:#111}.ov.F{background:radial-gradient(circle,#e2231a,#5a0c08 80%);color:#fff}
+@keyframes fl{from{opacity:0}}
+.ov canvas{position:absolute;inset:0;width:100%;height:100%}
+.ov .big{position:relative;font:800 clamp(96px,22vw,260px)/.9 "Barlow Condensed",sans-serif;animation:slam .7s cubic-bezier(.2,1.5,.4,1) both;color:var(--red)}
+.ov.F .big{color:#fff}
+@keyframes slam{from{transform:scale(3) rotate(-6deg);opacity:0}}
+.ov .who{position:relative;font:800 clamp(28px,5vw,52px)/1.1 "Barlow Condensed",sans-serif;animation:up .6s .3s both}
+.ov .sub{position:relative;font-weight:600;opacity:.8;margin-top:8px;animation:up .6s .45s both}
+</style>
+<div class="ov" id="ov" role="dialog" aria-live="assertive"><canvas id="cf"></canvas><div><div class="big" id="ovBig">GOL!</div><div class="who" id="ovWho"></div><div class="sub" id="ovSub"></div></div></div>
+
+<script>
+{
+const HIT=['Wesley','Terry','Dillon','Boy','Nathan','Ferry'],PUT=['Jason','Theo','Welly','Salman','Jemmi','Raka'];
+const PH=[
+ {s:'19:00',e:'19:10',n:'Warm up',d:'Pemanasan'},
+ {s:'19:10',e:'19:30',n:'Match 1',d:'Team Hitam vs Team Putih · jersey sesuai warna tim'},
+ {s:'19:30',e:'19:40',n:'Break half time',d:'Istirahat'},
+ {s:'19:40',e:'20:00',n:'Match 2',d:'Team Putih vs Team Hitam · jersey sesuai warna tim'}];
+const KEY='hpm-futsal-2026-12-10',LK=KEY+'-logo';
+const fresh=()=>({m:0,goals:[[],[]],adj:[{H:0,P:0},{H:0,P:0}],clk:[1200,1200],snd:true});
+let st=fresh();
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.goals)st=Object.assign(st,v)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const score=(m,t)=>st.goals[m].filter(g=>g.t===t).length+st.adj[m][t];
+const p2=n=>String(n).padStart(2,'0');
+const fmt=s=>p2(Math.floor(s/60))+':'+p2(s%60);
+let run=null,ac=null;
+
+/* sound: whistle + crowd burst via WebAudio */
+function tone(type){if(!st.snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;
+ if(type==='whistle'){[0,.35].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain();o.frequency.value=2900;l.frequency.value=38;lg.gain.value=180;l.connect(lg).connect(o.frequency);g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.18,t+d+.02);g.gain.setValueAtTime(.18,t+d+.25);g.gain.linearRampToValueAtTime(0,t+d+.3);o.connect(g).connect(ac.destination);o.start(t+d);l.start(t+d);o.stop(t+d+.32);l.stop(t+d+.32)})}
+ else{const n=ac.sampleRate*1.6,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.min(1,i/4000)*(1-i/n);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type='bandpass';f.frequency.value=900;g.gain.value=.5;s.buffer=b;s.connect(f).connect(g).connect(ac.destination);s.start()}}catch(e){}}
+
+/* confetti */
+let parts=[],raf=null;
+function confetti(cols){const c=$('cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+ parts=Array.from({length:160},()=>({x:c.width/2,y:c.height*.55,vx:(Math.random()-.5)*18,vy:-Math.random()*18-6,r:Math.random()*Math.PI,w:6+Math.random()*8,c:cols[Math.floor(Math.random()*cols.length)]}));
+ cancelAnimationFrame(raf);const f=()=>{x.clearRect(0,0,c.width,c.height);parts.forEach(p=>{p.vy+=.45;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.w/4,p.w,p.w/2);x.restore()});if(parts.some(p=>p.y<c.height+20))raf=requestAnimationFrame(f)};
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)f()}
+let ovT;
+function show(kind,big,who,sub){const o=$('ov');o.className='ov show '+kind;$('ovBig').textContent=big;$('ovWho').textContent=who;$('ovSub').textContent=sub;
+ [$('ovBig'),$('ovWho'),$('ovSub')].forEach(e=>{e.style.animation='none';e.offsetWidth;e.style.animation=''});
+ confetti(kind==='H'?['#fff','#e2231a','#555']:kind==='P'?['#111','#e2231a','#bbb']:['#fff','#ffd2cf','#111']);
+ clearTimeout(ovT);ovT=setTimeout(hide,3200)}
+function hide(){$('ov').className='ov';cancelAnimationFrame(raf)}
+
+function render(bump){
+ const m=st.m;
+ $('sB').textContent=score(m,'H');$('sW').textContent=score(m,'P');
+ if(bump){const e=$(bump==='H'?'sB':'sW');e.classList.remove('bump');e.offsetWidth;e.classList.add('bump')}
+ $('mLabel').textContent='Match '+(m+1)+(m?' · Putih vs Hitam':' · Hitam vs Putih');
+ $('logM').textContent='Match '+(m+1);
+ const tH=score(0,'H')+score(1,'H'),tP=score(0,'P')+score(1,'P');
+ $('agg').textContent='Agregat  Hitam '+tH+' – '+tP+' Putih';
+ $('clock').textContent=fmt(st.clk[m]);$('clock').classList.toggle('last',!!run&&st.clk[m]<=10);
+ $('play').textContent=run?'❚❚ Jeda':st.clk[m]<1200?'▶ Lanjut':'▶ Kick-off';
+ $('snd').textContent=st.snd?'🔊':'🔇';
+ $('tabs').innerHTML=[0,1].map(i=>`<button data-m="${i}" aria-pressed="${i===m}">Match ${i+1}: ${score(i,'H')}–${score(i,'P')}</button>`).join('');
+ const cnt={};st.goals.flat().forEach(g=>{if(g.p!=='Tanpa nama')cnt[g.p]=(cnt[g.p]||0)+1});
+ const card=(cls,t,nm,arr)=>`<div class="team ${cls}"><h3><span>${nm}</span><span>${score(m,t)}</span></h3><div class="pl">${arr.map(p=>`<button data-g="${t},${p}"><span>${p}</span>${cnt[p]?`<b>${cnt[p]}</b>`:''}</button>`).join('')}</div></div>`;
+ $('teams').innerHTML=card('b','H','Team Hitam',HIT)+card('w','P','Team Putih',PUT);
+ const L=st.goals[m];
+ $('log').innerHTML=L.length?L.map((g,i)=>`<li><span class="t">${esc(g.min)}'</span><span class="chip ${g.t}">${g.t==='H'?'Hitam':'Putih'}</span><span>${esc(g.p)}</span><button class="x" data-del="${i}" aria-label="Hapus gol">✕</button></li>`).reverse().join(''):'<p class="empty">Belum ada gol di match ini.</p>';
+ const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ $('tops').innerHTML=top.length?top.map(([p,g],i)=>`<li><span class="r">${i+1}</span><span>${esc(p)} <small class="chip ${HIT.includes(p)?'H':'P'}">${HIT.includes(p)?'Hitam':'Putih'}</small></span><span class="g">${g}</span></li>`).join(''):'<p class="empty">Belum ada pencetak gol.</p>';
+ sched();
+}
+const at=t=>{const[h,mm]=t.split(':');return new Date(2026,11,10,+h,+mm)};
+let lastPh=null;
+function sched(){
+ const now=new Date();
+ $('sched').innerHTML=PH.map(p=>{const a=at(p.s),b=at(p.e);const c=now>=b?'done':now>=a?'now':'';
+  return `<li class="${c}"><span class="tm">${p.s.replace(':','.')}</span><span class="ds">${p.n}<small>${p.d}</small></span><span class="du">${(b-a)/60000} menit</span></li>`}).join('');
+}
+function tick(){
+ const now=new Date(),k=at('19:00'),end=at('20:00');let lab,target,on=false,pct=0,ph='pre';
+ if(now<k){lab='Menuju kick-off · 19.00';target=k}
+ else if(now>=end){lab='Full time · terima kasih sudah bermain!';target=now;pct=100;ph='end'}
+ else{const p=PH.find(p=>now<at(p.e));lab=p.n+' berakhir dalam';target=at(p.e);on=true;pct=(now-k)/36000;ph=p.n}
+ let s=Math.max(0,Math.floor((target-now)/1000));const v=[p2(Math.floor(s/3600)),p2(Math.floor(s%3600/60)),p2(s%60)];
+ ['cH','cM','cS'].forEach((id,i)=>{const e=$(id);if(e.textContent!==v[i]){e.textContent=v[i];e.classList.remove('tick');e.offsetWidth;e.classList.add('tick')}});
+ $('cdLab').textContent=lab;$('cd').classList.toggle('hot',s<=60&&ph!=='end');
+ $('phase').textContent=on?'LIVE · '+ph:ph==='end'?'Selesai':'Kick-off hari ini 19.00';
+ $('dot').className='dot'+(on?' on':'');$('prog').style.width=pct+'%';
+ if(lastPh&&lastPh!==ph){sched();if(ph!=='pre')show('F',ph==='end'?'FULL TIME':ph.toUpperCase(),ph==='end'?'Pertandingan selesai':'Dimulai sekarang','HPM Sales Fun Futsal')}
+ lastPh=ph;
+}
+function goal(t,p){const m=st.m;const min=Math.min(20,Math.floor((1200-st.clk[m])/60)+1);st.goals[m].push({t,p,min});save();render(t);
+ tone('crowd');show(t,'GOL!',p==='Tanpa nama'?(t==='H'?'Team Hitam':'Team Putih'):p,`Menit ${min}' · Match ${m+1} · Hitam ${score(m,'H')} – ${score(m,'P')} Putih`)}
+function stop(){clearInterval(run);run=null}
+
+$('ov').addEventListener('click',hide);
+addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.g){const[t,p]=b.dataset.g.split(',');goal(t,p)}
+ else if(b.dataset.adj){const[t,v]=b.dataset.adj.split(',');const m=st.m;
+  if(+v>0)goal(t,'Tanpa nama');
+  else{const i=st.goals[m].map(g=>g.t).lastIndexOf(t);if(i>-1)st.goals[m].splice(i,1);else if(score(m,t)>0)st.adj[m][t]--;save();render()}}
+ else if(b.dataset.m){st.m=+b.dataset.m;stop();save();render()}
+ else if(b.dataset.del){st.goals[st.m].splice(+b.dataset.del,1);save();render()}
+ else if(b.id==='undo'){st.goals[st.m].pop();save();render()}
+ else if(b.id==='snd'){st.snd=!st.snd;save();render()}
+ else if(b.id==='play'){if(run)stop();else{if(st.clk[st.m]===1200)tone('whistle');run=setInterval(()=>{const m=st.m;if(st.clk[m]>0){st.clk[m]--;save()}if(st.clk[m]===0){stop();tone('whistle');show('F','PELUIT!',`Match ${m+1} selesai`,`Hitam ${score(m,'H')} – ${score(m,'P')} Putih`);render()}else{$('clock').textContent=fmt(st.clk[m]);$('clock').classList.toggle('last',st.clk[m]<=10)}},1000)}render()}
+ else if(b.id==='rst'){stop();st.clk[st.m]=1200;save();render()}
+ else if(b.id==='reset'){if(b.dataset.c){stop();const s=st.snd;st=fresh();st.snd=s;save();delete b.dataset.c;b.textContent='Reset semua skor';render()}else{b.dataset.c=1;b.textContent='Yakin? Ketuk lagi';setTimeout(()=>{delete b.dataset.c;b.textContent='Reset semua skor'},3000)}}
+ else if(b.id==='copy'){navigator.clipboard.writeText(summary()).then(()=>$('msg').textContent='Hasil tersalin, siap ditempel ke WhatsApp.',()=>$('msg').textContent='Gagal menyalin di perangkat ini.')}
+ else if(b.dataset.dl){dl(b.dataset.dl)}
+});
+
+
+function summary(){
+ const line=m=>`Match ${m+1}: Hitam ${score(m,'H')} – ${score(m,'P')} Putih`+(st.goals[m].length?'\n  '+st.goals[m].map(g=>`${g.min}' ${g.p} (${g.t==='H'?'Hitam':'Putih'})`).join('\n  '):'');
+ const tH=score(0,'H')+score(1,'H'),tP=score(0,'P')+score(1,'P');
+ return `HPM Sales Fun Futsal · 10 Des 2026\n${line(0)}\n${line(1)}\nAgregat: Hitam ${tH} – ${tP} Putih`+(tH===tP?' (seri)':tH>tP?' · Team Hitam menang':' · Team Putih menang');
+}
+function csv(){const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const r=[['Match','Menit','Tim','Pemain']];
+ st.goals.forEach((L,m)=>L.forEach(g=>r.push([m+1,g.min,g.t==='H'?'Hitam':'Putih',g.p])));
+ [0,1].forEach(m=>r.push(['Skor Match '+(m+1),'','Hitam '+score(m,'H'),'Putih '+score(m,'P')]));
+ return '﻿'+r.map(x=>x.map(q).join(',')).join('\r\n')}
+function card(){return new Promise(res=>{const c=document.createElement('canvas');c.width=c.height=1080;const x=c.getContext('2d');
+ const g=x.createRadialGradient(540,0,60,540,300,1000);g.addColorStop(0,'#1d2a22');g.addColorStop(.6,'#0b0c0e');x.fillStyle=g;x.fillRect(0,0,1080,1080);
+ x.strokeStyle='rgba(255,255,255,.08)';x.lineWidth=4;x.strokeRect(60,640,960,380);x.beginPath();x.moveTo(540,640);x.lineTo(540,1020);x.stroke();x.beginPath();x.arc(540,830,80,0,7);x.stroke();
+ const done=()=>{x.textAlign='center';x.fillStyle='#fff';x.font='800 72px "Barlow Condensed",Impact,sans-serif';x.fillText('HPM SALES FUN FUTSAL',540,250);
+  x.font='600 30px Inter,sans-serif';x.fillStyle='#b9bbc0';x.fillText('Kamis, 10 Desember 2026',540,300);
+  const tH=score(0,'H')+score(1,'H'),tP=score(0,'P')+score(1,'P');
+  x.fillStyle='#000';x.fillRect(90,350,360,260);x.fillStyle='#f7f7f3';x.fillRect(630,350,360,260);x.fillStyle='#e2231a';x.fillRect(450,350,180,260);
+  x.font='800 40px "Barlow Condensed",sans-serif';x.fillStyle='#fff';x.fillText('TEAM HITAM',270,405);x.fillStyle='#111';x.fillText('TEAM PUTIH',810,405);
+  x.font='800 170px "Barlow Condensed",sans-serif';x.fillStyle='#fff';x.fillText(tH,270,575);x.fillStyle='#111';x.fillText(tP,810,575);
+  x.fillStyle='#fff';x.font='800 34px "Barlow Condensed",sans-serif';x.fillText('AGREGAT',540,410);x.font='600 26px Inter,sans-serif';x.fillText('M1  '+score(0,'H')+'–'+score(0,'P'),540,480);x.fillText('M2  '+score(1,'H')+'–'+score(1,'P'),540,525);
+  x.font='800 34px "Barlow Condensed",sans-serif';x.fillText(tH===tP?'SERI':tH>tP?'HITAM MENANG':'PUTIH MENANG',540,585);
+  const cnt={};st.goals.flat().forEach(g=>{if(g.p!=='Tanpa nama')cnt[g.p]=(cnt[g.p]||0)+1});const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  x.fillStyle='#fff';x.font='800 40px "Barlow Condensed",sans-serif';x.fillText('TOP SKOR',540,700);x.font='600 32px Inter,sans-serif';
+  (top.length?top:[['Belum ada gol','']]).forEach(([p,n],i)=>{x.fillStyle=i?'#d5d6d9':'#fff';x.fillText(p+(n?'  ·  '+n+' gol':''),540,760+i*52)});
+  c.toBlob(res,'image/png')};
+ const im=$('logoImg');if(im&&im.complete&&im.naturalWidth){const h=110,w=im.naturalWidth*h/im.naturalHeight;x.drawImage(im,540-w/2,60,w,h)}done()})}
+let downloads=null;
+(async()=>{try{downloads=window.claude&&await window.claude.use('downloads')}catch(e){}if(downloads)$('dl').hidden=false})();
+async function dl(k){const m=$('msg');
+ const data=k==='png'?await card():k==='csv'?csv():summary();const fn='HPM-Fun-Futsal-10Des2026.'+k;
+ if(!downloads){const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:k==='csv'?'text/csv':'text/plain'}));const a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);m.textContent='File diunduh.';return}
+ try{await downloads.save({filename:fn,data});m.textContent='File siap diunduh.'}
+ catch(e){m.textContent=e&&e.code==='declined'?'Unduhan dibatalkan.':'Unduhan tidak tersedia di tampilan ini.';}}
+render();tick();setInterval(tick,1000);
+}
+</script>
+</body>
+</html>
