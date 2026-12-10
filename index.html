@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HPM Sales Fun Futsal</title>
-<meta name="claude:search" content="Situs live score futsal internal: Team Hitam lawan Team Putih, enam pemain per tim, dua match 20 menit. Hitung mundur, papan skor dengan timer, pencatatan gol dengan assist, gol bunuh diri, foul akumulasi, kartu kuning dan merah, time out 60 detik, timeline kejadian, statistik perbandingan tim, top skor, top assist dan pemain terbaik, serta foto tiap pemain yang bisa diunggah. Mirip aplikasi live score sepak bola di HP dengan navigasi tab bawah dan unduhan gambar hasil.">
+<meta name="claude:search" content="Situs live score futsal internal: Team Hitam lawan Team Putih, enam pemain per tim, dua match 20 menit. Hitung mundur, papan skor dengan timer, pencatatan gol dengan assist, gol bunuh diri, foul akumulasi, kartu kuning dan merah, time out 60 detik, timeline kejadian, statistik perbandingan tim, top skor, top assist dan pemain terbaik, serta galeri foto pemain dengan kartu pemain yang bisa diunduh satu per satu atau sekaligus dalam ZIP. Mirip aplikasi live score sepak bola di HP dengan navigasi tab bawah dan unduhan gambar hasil.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -106,10 +106,10 @@ button:active{transform:scale(.95)}button:focus-visible{outline:3px solid var(--
 </section>
 
 <style>
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:repeat(4,1fr);background:var(--blk);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -8px 24px rgba(0,0,0,.25)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:repeat(5,1fr);background:var(--blk);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -8px 24px rgba(0,0,0,.25)}
 .nav a{color:#a7a9ae;text-decoration:none;text-align:center;font:600 13px Inter;padding:10px 4px 12px;min-height:56px;display:flex;flex-direction:column;align-items:center;gap:4px;border-top:3px solid transparent}
 .nav a b{font:800 20px/1 "Barlow Condensed"}.nav a.on{color:#fff;border-top-color:var(--red)}
-@media(min-width:900px){body{padding-bottom:0}.nav{position:sticky;top:0;bottom:auto;grid-template-columns:repeat(4,max-content);justify-content:center;gap:8px}.nav a{flex-direction:row;padding:12px 22px;border-top:0;border-bottom:3px solid transparent}.nav a.on{border-bottom-color:var(--red)}.mini{display:none}}
+@media(min-width:900px){body{padding-bottom:0}.nav{position:sticky;top:0;bottom:auto;grid-template-columns:repeat(5,max-content);justify-content:center;gap:8px}.nav a{flex-direction:row;padding:12px 22px;border-top:0;border-bottom:3px solid transparent}.nav a.on{border-bottom-color:var(--red)}.mini{display:none}}
 .pane{display:none;animation:up .35s both}.pane.on{display:block}
 .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
 .hint{font-size:13px;color:var(--mut);margin:0 0 12px}
@@ -135,7 +135,7 @@ button:active{transform:scale(.95)}button:focus-visible{outline:3px solid var(--
 .empty{color:var(--mut);margin:0;padding:14px}
 .chip{font:600 12px Inter;padding:2px 8px;border-radius:6px;white-space:nowrap}.chip.H{background:#111;color:#fff}.chip.P{background:#fff;color:#111;border:1px solid #ccc}
 </style>
-<nav class="nav" id="nav"><a href="#live" data-p="live"><b>●</b>Live</a><a href="#tim" data-p="tim"><b>☰</b>Tim</a><a href="#statistik" data-p="statistik"><b>▮▮</b>Statistik</a><a href="#jadwal" data-p="jadwal"><b>◷</b>Jadwal</a></nav>
+<nav class="nav" id="nav"><a href="#live" data-p="live"><b>●</b>Live</a><a href="#tim" data-p="tim"><b>☰</b>Tim</a><a href="#statistik" data-p="statistik"><b>▮▮</b>Statistik</a><a href="#foto" data-p="foto"><b>▣</b>Foto</a><a href="#jadwal" data-p="jadwal"><b>◷</b>Jadwal</a></nav>
 
 <section class="band pane" id="p-live"><div class="wrap">
   <div class="row"><h2 style="margin:0">Catat kejadian</h2><span class="chip H" id="liveM">Match 1</span></div>
@@ -211,6 +211,64 @@ td:last-child,th:last-child{padding-right:14px}
 .rules ul{margin:6px 0 0;padding-left:18px}
 @media(min-width:601px){.sched li{grid-template-columns:7em minmax(0,1fr) auto;padding:14px 12px}}
 </style>
+<style>
+.gal-hd{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between;margin-bottom:14px}
+.gal-hd .act{display:flex;gap:8px;flex-wrap:wrap}
+.zipb{background:var(--red);color:#fff;border:0}
+.gt{font:800 24px/1 "Barlow Condensed";margin:18px 0 10px;display:flex;align-items:center;gap:10px}
+.gt i{flex:1;height:2px;background:var(--line)}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pc{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;border:0;padding:0;background:#16181a;color:#fff;cursor:pointer;text-align:left;box-shadow:0 14px 30px rgba(0,0,0,.25);transition:transform .25s,box-shadow .25s;animation:up .5s both}
+.pc:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 22px 40px rgba(0,0,0,.35)}
+.pc.P{background:#e9e8e2;color:#111}
+.pc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pc:hover img{transform:scale(1.06)}
+.pc .ini{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(72px,24vw,140px)/1 "Barlow Condensed";opacity:.18}
+.pc .stripe{position:absolute;left:-20%;right:-20%;bottom:22%;height:16px;background:var(--red);transform:rotate(-8deg);opacity:.9}
+.pc .meta{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff}
+.pc .meta b{display:block;font:800 26px/1 "Barlow Condensed"}
+.pc .meta small{font-size:12px;opacity:.85}
+.pc .no{position:absolute;top:10px;left:10px;font:800 13px Inter;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:3px 9px;backdrop-filter:blur(4px)}
+.pc .gb{position:absolute;top:10px;right:10px;background:var(--red);color:#fff;font:800 13px Inter;border-radius:999px;padding:3px 9px}
+.pc .add{position:absolute;inset:auto 0 46% 0;text-align:center;font-weight:600;font-size:13px;opacity:.7}
+.pc.drag{outline:3px dashed var(--red);outline-offset:-6px}
+.pc.drag::after{content:"Lepaskan foto";position:absolute;inset:0;display:grid;place-items:center;background:rgba(226,35,26,.75);color:#fff;font:800 26px "Barlow Condensed"}
+@media(min-width:700px){.gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.gal{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.lb{position:fixed;inset:0;z-index:75;display:none;background:radial-gradient(circle at 50% 30%,#2a2c30,#050505 75%);color:#fff;flex-direction:column;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));gap:14px}
+.lb.on{display:flex;animation:fl .3s}
+.lb .stage{position:relative;width:min(88vw,420px,58vh);aspect-ratio:4/5;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:pop .45s cubic-bezier(.2,1.3,.4,1) both;background:#111}
+@keyframes pop{from{transform:scale(.85) rotate(-3deg);opacity:0}}
+.lb .stage img{width:100%;height:100%;object-fit:cover;display:block}
+.lb .shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-100%);animation:sh 2.4s 0.4s ease-in-out infinite}
+@keyframes sh{60%,100%{transform:translateX(100%)}}
+.lb .ttl{text-align:center}.lb .ttl b{font:800 30px/1 "Barlow Condensed";display:block}.lb .ttl small{color:#b9bbc0}
+.lb .row2{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.lb button{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.18)}
+.lb .pri{background:var(--red);border-color:var(--red)}
+.lb .nv{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;font-size:22px;padding:0}
+.lb .nv.l{left:max(8px,calc(50% - 280px))}.lb .nv.r{right:max(8px,calc(50% - 280px))}
+.lb .cls{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;width:44px;padding:0;font-size:18px}
+.lb .vw{display:inline-flex;background:rgba(255,255,255,.08);border-radius:12px;padding:3px;gap:3px}
+.lb .vw button{border:0;min-height:36px;background:transparent}.lb .vw button[aria-pressed=true]{background:#fff;color:#111}
+.prog{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:90;background:#111;color:#fff;border-radius:16px;padding:20px 24px;min-width:240px;text-align:center;display:none;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.prog.on{display:block}.prog .bar{margin-top:12px;background:#333}
+</style>
+<section class="band pane" id="p-foto"><div class="wrap">
+  <div class="gal-hd"><div><h2 style="margin:0">Galeri pemain</h2><p class="hint" style="margin:4px 0 0">Ketuk kartu untuk melihat dan mengunduh. Seret foto ke kartu untuk mengganti.</p></div>
+    <div class="act"><button data-zip="1" class="zipb">Download semua (ZIP)</button></div></div>
+  <div id="gal"></div>
+</div></section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbN">
+  <button class="cls" data-lbx="1" aria-label="Tutup">✕</button>
+  <div class="vw" id="lbVw"><button data-vw="card" aria-pressed="true">Kartu pemain</button><button data-vw="photo" aria-pressed="false">Foto asli</button></div>
+  <div class="stage" id="lbStage"><img id="lbImg" alt=""><div class="shine"></div></div>
+  <button class="nv l" data-nv="-1" aria-label="Sebelumnya">‹</button><button class="nv r" data-nv="1" aria-label="Berikutnya">›</button>
+  <div class="ttl"><b id="lbN"></b><small id="lbS"></small></div>
+  <div class="row2"><button class="pri" data-dlc="1">Download kartu</button><button data-dlp="1" id="lbDp">Download foto</button><button data-upl="1">Ganti foto</button></div>
+</div>
+<div class="prog" id="prog2"><b id="pgT">Menyiapkan ZIP…</b><div class="bar"><i id="pgB" style="width:0"></i></div></div>
+
 <section class="band pane" id="p-jadwal"><div class="wrap">
   <h2>Bagan pertandingan</h2><ol class="sched" id="sched"></ol><div class="bar"><i id="prog"></i></div>
   <div class="rules"><b>Catatan aturan di halaman ini</b><ul><li>Tiap match 20 menit, jersey sesuai warna tim.</li><li>Foul akumulasi dihitung per match; foul ke-6 dan seterusnya ditandai tendangan bebas 10 m.</li><li>Time out 1 kali per tim per match, 60 detik.</li><li>Kartu kuning kedua otomatis jadi kartu merah.</li></ul></div>
@@ -367,7 +425,7 @@ function timeout(t){const m=st.m;if(st.to[m][t])return;st.to[m][t]=1;st.ev[m].pu
  toT=setInterval(()=>{n--;$('ovBig').textContent=n;if(n<=0){hide();tone('whistle')}},1000);
  const w=setInterval(()=>{if(!$('ov').classList.contains('show')){clearInterval(w);if(was&&!run){start();render()}}},300)}
 
-const PANES=['live','tim','statistik','jadwal'];
+const PANES=['live','tim','statistik','foto','jadwal'];
 function route(){const h=location.hash.slice(1),p=PANES.includes(h)?h:'live';PANES.forEach(x=>$('p-'+x).classList.toggle('on',x===p));document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===p))}
 addEventListener('hashchange',route);
 
@@ -377,7 +435,15 @@ $('mini').addEventListener('click',()=>$('board').scrollIntoView({behavior:'smoo
 try{const io=new IntersectionObserver(([e])=>$('mini').classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0));io.observe($('board'))}catch(e){}
 document.addEventListener('click',e=>{
  const b=e.target.closest('button,[data-close]');if(!b)return;const d=b.dataset;
- if(d.up){upTarget=d.up;$('photoIn').value='';$('photoIn').click()}
+ if(d.gp){openLb(d.gp)}
+ else if(d.lbx){closeLb()}
+ else if(d.nv){stepLb(+d.nv)}
+ else if(d.vw){lbView=d.vw;showLb()}
+ else if(d.dlc){saveFile(`Kartu-${lbP}.png`,await_card(lbP))}
+ else if(d.dlp){dlPhoto(lbP)}
+ else if(d.upl){upTarget=lbP;$('photoIn').value='';$('photoIn').click()}
+ else if(d.zip){zipAll()}
+ else if(d.up){upTarget=d.up;$('photoIn').value='';$('photoIn').click()}
  else if(d.close){closeSheet()}
  else if(d.pl){openPlayer(d.pl)}
  else if(d.a&&ctx){const{p,t}=ctx;if(d.a==='goal'){askAssist(t,p);return}closeSheet();add(d.a,t,p)}
@@ -427,19 +493,69 @@ async function dl(){const m=$('msg'),data=await card(),fn='HPM-Fun-Futsal-10Des2
 
 let upTarget=null;
 function shrink(file){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const S=320,c=document.createElement('canvas');c.width=c.height=S;const k=Math.max(S/im.width,S/im.height),w=im.width*k,h=im.height*k;c.getContext('2d').drawImage(im,(S-w)/2,(S-h)/2,w,h);c.toBlob(b=>ok({blob:b,url:c.toDataURL('image/jpeg',.8)}),'image/jpeg',.85)};im.src=r.result};r.readAsDataURL(file)})}
-$('photoIn').addEventListener('change',async e=>{const f=e.target.files[0],p=upTarget;if(!f||!p)return;
+$('photoIn').addEventListener('change',e=>{const f=e.target.files[0];if(f&&upTarget)handlePhoto(upTarget,f)});
+async function handlePhoto(p,f){
  const btn=document.querySelector(`[data-up="${p}"]`);if(btn){btn.classList.add('busy');btn.textContent='Mengunggah…'}
  try{const {blob,url}=await shrink(f);
   if(assets&&db){const r=await assets.upload(blob,{type:'image/jpeg'});await db.doc('photos/'+p).set({id:r.id,at:Date.now()});photos[p]=r.url;toast('Foto '+esc(p)+' tersimpan di server')}
   else{photos[p]=url;try{localStorage.setItem(KEY+'-photos',JSON.stringify(Object.fromEntries(Object.entries(photos).filter(([,v])=>v.startsWith('data:')))))}catch(e){}toast('Foto '+esc(p)+' tersimpan di perangkat ini')}
  }catch(err){toast('Gagal mengunggah foto'+(err&&err.code?' ('+esc(err.code)+')':''))}
- render()});
+ render()}
 (async()=>{try{if(!window.claude)throw 0;
  [db,assets]=await Promise.all([window.claude.use('db'),window.claude.use('assets')]);
  $('phNote').textContent=assets&&db?'Foto disimpan di server dan terlihat oleh semua yang membuka halaman ini.':db?'Hanya pemilik atau editor halaman yang bisa mengunggah foto.':'';
  if(!db){if(!assets)$('phNote').textContent='Foto disimpan di perangkat ini saja.';return}
  db.collection('photos').onSnapshot(q=>{q.docs.forEach(d=>{const v=d.data();if(v&&typeof v.id==='string'&&/^[A-Za-z0-9_-]{8,64}$/.test(v.id)&&[...ROS.H,...ROS.P].includes(d.id))photos[d.id]='/_blob/'+v.id});render()},()=>{})
 }catch(e){$('phNote').textContent='Foto disimpan di perangkat ini saja.'}})();
+/* gallery */
+const ALL=[...ROS.H,...ROS.P];
+function gallery(){$('gal').innerHTML=['H','P'].map(t=>`<div class="gt">Team ${TN[t]}<i></i></div><div class="gal">${ROS[t].map((p,i)=>{const s=ps(p);return `<button class="pc ${t}" data-gp="${p}" style="animation-delay:${i*.05}s">${photos[p]?`<img src="${esc(photos[p])}" alt="" loading="lazy">`:`<span class="ini">${p[0]}</span><span class="add">+ tambah foto</span>`}<span class="stripe"></span><span class="no">#${ALL.indexOf(p)+1}</span>${s.g?`<span class="gb">${s.g} gol</span>`:''}<span class="meta"><b>${p}</b><small>Team ${TN[t]} · ${s.g} G · ${s.a} A</small></span></button>`}).join('')}</div>`).join('')}
+const _render=render;render=function(b){_render(b);gallery();if($('lb').classList.contains('on'))showLb()};
+function loadImg(src){return new Promise(r=>{if(!src)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
+async function playerCard(p){const t=teamOf(p),s=ps(p),W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ const dark=t==='H',bg=dark?'#0b0c0e':'#f2f1ec',fg=dark?'#fff':'#111';
+ x.fillStyle=bg;x.fillRect(0,0,W,H);
+ const ph=await loadImg(photos[p]);
+ x.save();x.beginPath();x.moveTo(0,0);x.lineTo(W,0);x.lineTo(W,900);x.lineTo(0,1010);x.closePath();x.clip();
+ if(ph){const k=Math.max(W/ph.width,1010/ph.height);x.drawImage(ph,(W-ph.width*k)/2,(1010-ph.height*k)/2,ph.width*k,ph.height*k)}
+ else{x.fillStyle=dark?'#1c1e21':'#dedcd4';x.fillRect(0,0,W,1010);x.fillStyle=dark?'rgba(255,255,255,.12)':'rgba(0,0,0,.1)';x.font='800 640px "Barlow Condensed",Impact,sans-serif';x.textAlign='center';x.fillText(p[0],W/2,820)}
+ const gr=x.createLinearGradient(0,500,0,1010);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,dark?'rgba(11,12,14,.9)':'rgba(0,0,0,.55)');x.fillStyle=gr;x.fillRect(0,500,W,510);x.restore();
+ x.fillStyle='#e2231a';x.beginPath();x.moveTo(0,1010);x.lineTo(W,900);x.lineTo(W,940);x.lineTo(0,1050);x.closePath();x.fill();
+ const lg=$('logoImg');if(lg&&lg.complete&&lg.naturalWidth){const h=70,w=lg.naturalWidth*h/lg.naturalHeight;x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=16;x.drawImage(lg,50,50,w,h);x.shadowBlur=0}
+ x.textAlign='right';x.fillStyle='#fff';x.font='800 120px "Barlow Condensed",Impact,sans-serif';x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=20;x.fillText('#'+(ALL.indexOf(p)+1),W-50,150);x.shadowBlur=0;
+ x.textAlign='left';x.fillStyle='#fff';x.font='800 150px "Barlow Condensed",Impact,sans-serif';x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=24;x.fillText(p.toUpperCase(),60,900);x.shadowBlur=0;
+ x.fillStyle=fg;x.font='800 46px "Barlow Condensed",sans-serif';x.fillText('TEAM '+TN[t].toUpperCase(),60,1130);
+ x.font='600 28px Inter,sans-serif';x.fillStyle=dark?'#9a9ca2':'#62646a';x.fillText('HPM Sales Fun Futsal · 10 Des 2026',60,1180);
+ [['GOL',s.g],['ASSIST',s.a],['FOUL',s.f]].forEach(([l,v],i)=>{const cx=W-450+i*170;x.textAlign='center';x.fillStyle=fg;x.font='800 96px "Barlow Condensed",sans-serif';x.fillText(v,cx,1170);x.font='600 24px Inter,sans-serif';x.fillStyle=dark?'#9a9ca2':'#62646a';x.fillText(l,cx,1210)});
+ x.fillStyle='#e2231a';x.fillRect(0,H-18,W,18);
+ return new Promise(r=>c.toBlob(r,'image/png'))}
+function await_card(p){return playerCard(p)}
+let lbP=null,lbView='card',lbUrl=null;
+function openLb(p){lbP=p;lbView='card';$('lb').classList.add('on');showLb()}
+function closeLb(){$('lb').classList.remove('on');if(lbUrl){URL.revokeObjectURL(lbUrl);lbUrl=null}}
+function stepLb(n){const i=(ALL.indexOf(lbP)+n+ALL.length)%ALL.length;lbP=ALL[i];const s=$('lbStage');s.style.animation='none';s.offsetWidth;s.style.animation='';showLb()}
+async function showLb(){const p=lbP,t=teamOf(p),s=ps(p);$('lbN').textContent=p;$('lbS').textContent=`Team ${TN[t]} · ${s.g} gol · ${s.a} assist`;
+ $('lbVw').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vw===lbView));
+ $('lbDp').disabled=!photos[p];
+ if(lbView==='photo'&&photos[p]){$('lbImg').src=photos[p];return}
+ const b=await playerCard(p);if(p!==lbP)return;if(lbUrl)URL.revokeObjectURL(lbUrl);lbUrl=URL.createObjectURL(b);$('lbImg').src=lbUrl}
+async function saveFile(fn,dataP){const m=$('msg');const data=await dataP;
+ if(!downloads){const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('Mengunduh '+esc(fn));return}
+ try{await downloads.save({filename:fn,data});toast('Tersimpan: '+esc(fn))}catch(e){toast(e&&e.code==='declined'?'Unduhan dibatalkan':'Unduhan tidak tersedia di tampilan ini')}}
+async function photoBlob(p){try{const r=await fetch(photos[p]);return await r.blob()}catch(e){return null}}
+async function dlPhoto(p){const b=await photoBlob(p);if(!b){toast('Foto belum ada');return}saveFile(`Foto-${p}.jpg`,b)}
+function jszip(){return window.JSZip?Promise.resolve(window.JSZip):new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';sc.onload=()=>ok(window.JSZip);sc.onerror=no;document.head.appendChild(sc)})}
+async function zipAll(){const pg=$('prog2');pg.classList.add('on');$('pgT').textContent='Menyiapkan ZIP…';$('pgB').style.width='0';
+ try{const Z=await jszip(),z=new Z(),k=z.folder('kartu-pemain'),f=z.folder('foto-asli');let n=0;
+  for(const p of ALL){k.file(`${String(ALL.indexOf(p)+1).padStart(2,'0')}-${p}.png`,await playerCard(p));if(photos[p]){const b=await photoBlob(p);if(b)f.file(`${p}.jpg`,b)}n++;$('pgB').style.width=n/ALL.length*100+'%';$('pgT').textContent=`Membuat kartu ${n}/${ALL.length}`}
+  z.file('hasil-pertandingan.png',await card());
+  const blob=await z.generateAsync({type:'blob'});pg.classList.remove('on');saveFile('HPM-Fun-Futsal-Foto.zip',blob)}
+ catch(e){pg.classList.remove('on');toast('Gagal membuat ZIP')}}
+document.addEventListener('dragover',e=>{const c=e.target.closest('.pc');if(c){e.preventDefault();document.querySelectorAll('.pc.drag').forEach(x=>x!==c&&x.classList.remove('drag'));c.classList.add('drag')}});
+document.addEventListener('dragleave',e=>{const c=e.target.closest('.pc');if(c&&!c.contains(e.relatedTarget))c.classList.remove('drag')});
+document.addEventListener('drop',e=>{const c=e.target.closest('.pc');if(!c)return;e.preventDefault();c.classList.remove('drag');const f=e.dataTransfer.files[0];if(f&&/^image\//.test(f.type))handlePhoto(c.dataset.gp,f)});
+addEventListener('keydown',e=>{if(!$('lb').classList.contains('on'))return;if(e.key==='ArrowLeft')stepLb(-1);if(e.key==='ArrowRight')stepLb(1);if(e.key==='Escape')closeLb()});
+let sx=null;$('lb').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});$('lb').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)stepLb(dx<0?1:-1);sx=null});
 route();render();tick();setInterval(tick,1000);
 }
 </script>
