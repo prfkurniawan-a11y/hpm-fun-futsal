@@ -40,40 +40,45 @@ button:active{transform:scale(.95)}button:focus-visible{outline:3px solid var(--
 .logo{width:84px;height:64px;display:grid;place-items:center;flex:none;animation:glow 3s ease-in-out infinite}
 .logo img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 0 10px rgba(255,255,255,.35))}
 @keyframes glow{50%{transform:translateY(-3px);filter:drop-shadow(0 0 14px rgba(226,35,26,.6))}}
-.hd h1{font-size:clamp(32px,5vw,52px);text-wrap:balance}
+.hd h1{font-size:clamp(28px,7vw,52px);text-wrap:balance}
+.hd p{font-size:14px}
 .hd p{margin:2px 0 0;color:#b9bbc0}
-.live{display:flex;align-items:center;gap:10px;font-weight:600;background:rgba(255,255,255,.08);border-radius:999px;padding:8px 16px;backdrop-filter:blur(4px)}
+.live{font-size:14px;display:flex;align-items:center;gap:10px;font-weight:600;background:rgba(255,255,255,.08);border-radius:999px;padding:8px 16px;backdrop-filter:blur(4px)}
 .dot{width:10px;height:10px;border-radius:50%;background:#666;flex:none}.dot.on{background:var(--red);animation:pulse 1.2s infinite}
 @keyframes pulse{50%{opacity:.25}}
-.cd{text-align:center;margin:clamp(24px,5vw,56px) 0 clamp(20px,4vw,40px)}
+.cd{text-align:center;margin:clamp(18px,5vw,56px) 0 clamp(18px,4vw,40px)}
 .cd .lab{font-weight:600;color:#cfd1d4;margin-bottom:10px;font-size:17px}
-.segs{display:flex;justify-content:center;gap:clamp(8px,2vw,20px)}
-.seg{background:rgba(0,0,0,.45);border:1px solid #2d3033;border-radius:16px;padding:10px clamp(10px,2.4vw,26px) 8px;min-width:clamp(78px,15vw,150px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 20px 40px rgba(0,0,0,.4)}
-.seg .num{font-size:clamp(56px,11vw,128px);display:block;font-variant-numeric:tabular-nums;text-shadow:0 0 24px rgba(226,35,26,.45)}
+.segs{display:grid;grid-template-columns:repeat(3,minmax(0,150px));justify-content:center;gap:clamp(8px,2vw,20px)}
+.seg{background:rgba(0,0,0,.45);border:1px solid #2d3033;border-radius:16px;padding:8px 4px 6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 20px 40px rgba(0,0,0,.4)}
+.seg .num{font-size:clamp(48px,14vw,128px);display:block;font-variant-numeric:tabular-nums;text-shadow:0 0 24px rgba(226,35,26,.45)}
 .seg small{color:#9a9ca2;font-size:13px}
 .seg .num.tick{animation:tk .35s ease-out}
 @keyframes tk{from{transform:translateY(-10%);opacity:.4}}
 .cd.hot .seg .num{color:#ff5a4f}
 .board{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);border-radius:18px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5)}
-.side{padding:clamp(16px,3vw,32px);text-align:center}
+.side{padding:clamp(12px,3vw,32px) 8px;text-align:center}
 .side.b{background:#000;color:var(--wht)}.side.w{background:var(--wht);color:var(--blk)}
-.nm{font:800 clamp(22px,3vw,32px)/1 "Barlow Condensed",sans-serif}
-.score{font-size:clamp(88px,15vw,168px);line-height:.9;margin:8px 0;display:inline-block}
+.nm{font:800 clamp(17px,4.5vw,32px)/1 "Barlow Condensed",sans-serif}
+.score{font-size:clamp(64px,18vw,168px);line-height:.9;margin:8px 0;display:inline-block}
 .score.bump{animation:bump .6s cubic-bezier(.3,1.6,.5,1)}
 @keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.35);color:var(--red)}100%{transform:scale(1)}}
-.adj{display:flex;gap:8px;justify-content:center}
+.adj{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.adj button{padding:0 12px}
 .side.b button{background:#1b1c1e;color:#fff;border-color:#333}.side.w button{background:#fff;color:#111;border-color:#d5d5cf}
-.mid{background:var(--red);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:16px clamp(12px,2.5vw,28px);gap:8px}
-.clock{font-size:clamp(48px,8vw,84px);font-variant-numeric:tabular-nums}
+.mid{background:var(--red);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:12px clamp(6px,2.5vw,28px);gap:6px;max-width:42vw}
+.clock{font-size:clamp(38px,10vw,84px);font-variant-numeric:tabular-nums}
 .clock.last{animation:pulse .5s infinite}
-.mid small{font-weight:600;opacity:.92;text-align:center}
+.mid small{font-weight:600;opacity:.92;text-align:center;font-size:12px;line-height:1.3}
 .mid .ctl{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-.mid button{background:rgba(0,0,0,.25);color:#fff;border:0;min-width:44px}
+.mid button{background:rgba(0,0,0,.25);color:#fff;border:0;min-width:44px;padding:0 10px}
 .tabs{display:flex;gap:8px;margin:18px 0 0;flex-wrap:wrap}
 .tabs button{background:transparent;color:var(--wht);border-color:#3a3c40}
 .tabs button[aria-pressed=true]{background:var(--wht);color:var(--blk)}
 .note{font-size:13px;color:#9a9ca2;margin:10px 0 0}
-@media(max-width:600px){.board{grid-template-columns:1fr 1fr}.mid{grid-column:1/-1;order:-1}.logo{width:72px;height:54px}}
+.mini{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px calc(8px);padding-top:max(8px,env(safe-area-inset-top));background:rgba(11,12,14,.92);backdrop-filter:blur(8px);color:#fff;font:800 22px "Barlow Condensed",sans-serif;transform:translateY(-110%);transition:transform .3s;border:0;width:100%;border-radius:0;min-height:48px}
+.mini.on{transform:none}.mini .c{background:var(--red);border-radius:6px;padding:0 8px;font-variant-numeric:tabular-nums}.mini .w{background:#fff;color:#111;border-radius:6px;padding:0 8px}.mini .k{background:#000;border:1px solid #444;border-radius:6px;padding:0 8px}
+.tabs button{flex:1 1 0}
+@media(max-width:600px){.logo{width:60px;height:46px}.brand{gap:12px}.hd{gap:12px}.live{width:100%;justify-content:center}}
+@media(min-width:601px){.tabs button{flex:none}}
 </style>
 <section class="band hero">
   <div class="beam l"></div><div class="beam r"></div>
@@ -90,7 +95,8 @@ button:active{transform:scale(.95)}button:focus-visible{outline:3px solid var(--
       <div class="lab" id="cdLab">Menuju kick-off</div>
       <div class="segs"><div class="seg"><span class="num" id="cH">00</span><small>jam</small></div><div class="seg"><span class="num" id="cM">00</span><small>menit</small></div><div class="seg"><span class="num" id="cS">00</span><small>detik</small></div></div>
     </div>
-    <div class="board rise" style="animation-delay:.24s">
+    <button class="mini" id="mini" aria-label="Kembali ke papan skor"><span class="k" id="mB">HITAM 0</span><span class="c" id="mC">20:00</span><span class="w" id="mW">0 PUTIH</span></button>
+    <div class="board rise" id="board" style="animation-delay:.24s">
       <div class="side b"><div class="nm">TEAM HITAM</div><div class="num score" id="sB">0</div>
         <div class="adj"><button data-adj="H,-1" aria-label="Kurangi gol Hitam">−</button><button data-adj="H,1">+ Gol</button></div></div>
       <div class="mid"><small id="mLabel">Match 1</small><div class="num clock" id="clock">20:00</div>
@@ -105,12 +111,13 @@ button:active{transform:scale(.95)}button:focus-visible{outline:3px solid var(--
 </section>
 
 <style>
-.teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.team{border-radius:16px;padding:18px;border:1px solid var(--line)}
+.teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.team{border-radius:16px;padding:12px;border:1px solid var(--line)}
 .team.b{background:var(--blk);color:var(--wht);border-color:#000}.team.w{background:var(--wht);color:var(--blk)}
-.team h3{font:800 26px/1 "Barlow Condensed",sans-serif;margin:0 0 12px;display:flex;justify-content:space-between}
-.pl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.pl button{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;width:100%;transition:transform .15s,box-shadow .15s}
+.team h3{font:800 22px/1 "Barlow Condensed",sans-serif;margin:0 0 12px;display:flex;justify-content:space-between}
+.pl{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+@media(min-width:900px){.team{padding:18px}.team h3{font-size:26px}.pl{grid-template-columns:repeat(2,minmax(0,1fr))}.teams{gap:16px}}
+.pl button{min-height:48px;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;width:100%;transition:transform .15s,box-shadow .15s}
 .pl button:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.18)}
 .team.b .pl button{background:#1d1e21;color:#fff;border-color:#2f3134}.team.w .pl button{background:#fff;color:#111;border-color:#d8d8d2}
 .pl b{font:800 13px Inter;background:var(--red);color:#fff;border-radius:999px;padding:2px 8px}
@@ -124,7 +131,7 @@ button:active{transform:scale(.95)}button:focus-visible{outline:3px solid var(--
 .log .x{margin-left:auto;min-height:36px;padding:0 10px}
 .empty{color:var(--mut);margin:0}
 .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
-@media(max-width:700px){.teams{grid-template-columns:1fr}}
+
 </style>
 <section class="band"><div class="wrap">
   <h2>Pembagian tim</h2>
@@ -153,7 +160,7 @@ button:active{transform:scale(.95)}button:focus-visible{outline:3px solid var(--
 .dl h3{font:800 24px/1 "Barlow Condensed",sans-serif;margin:0}
 .dl button{background:#1d1e21;color:#fff;border-color:#333}.dl button:hover{background:var(--red);border-color:var(--red)}
 @media(max-width:800px){.two{grid-template-columns:1fr}}
-@media(max-width:480px){.sched li{grid-template-columns:5.6em minmax(0,1fr)}.sched .du{grid-column:2}}
+@media(max-width:480px){.sched li{grid-template-columns:3.6em minmax(0,1fr) auto;gap:10px;padding:12px 8px}.sched .du{font-size:13px}.pitch{opacity:.1}}
 </style>
 <section class="band" style="padding-top:0"><div class="wrap two">
   <div><h2>Bagan pertandingan</h2><ol class="sched" id="sched"></ol><div class="bar"><i id="prog"></i></div></div>
@@ -223,7 +230,7 @@ function render(bump){
  $('logM').textContent='Match '+(m+1);
  const tH=score(0,'H')+score(1,'H'),tP=score(0,'P')+score(1,'P');
  $('agg').textContent='Agregat  Hitam '+tH+' – '+tP+' Putih';
- $('clock').textContent=fmt(st.clk[m]);$('clock').classList.toggle('last',!!run&&st.clk[m]<=10);
+ $('clock').textContent=fmt(st.clk[m]);$('clock').classList.toggle('last',!!run&&st.clk[m]<=10);$('mB').textContent='HITAM '+score(m,'H');$('mW').textContent=score(m,'P')+' PUTIH';$('mC').textContent=fmt(st.clk[m]);
  $('play').textContent=run?'❚❚ Jeda':st.clk[m]<1200?'▶ Lanjut':'▶ Kick-off';
  $('snd').textContent=st.snd?'🔊':'🔇';
  $('tabs').innerHTML=[0,1].map(i=>`<button data-m="${i}" aria-pressed="${i===m}">Match ${i+1}: ${score(i,'H')}–${score(i,'P')}</button>`).join('');
@@ -261,6 +268,8 @@ function goal(t,p){const m=st.m;const min=Math.min(20,Math.floor((1200-st.clk[m]
 function stop(){clearInterval(run);run=null}
 
 $('ov').addEventListener('click',hide);
+$('mini').addEventListener('click',()=>$('board').scrollIntoView({behavior:'smooth',block:'center'}));
+try{const io=new IntersectionObserver(([e])=>$('mini').classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0));io.observe($('board'))}catch(e){}
 addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
@@ -272,7 +281,7 @@ document.addEventListener('click',e=>{
  else if(b.dataset.del){st.goals[st.m].splice(+b.dataset.del,1);save();render()}
  else if(b.id==='undo'){st.goals[st.m].pop();save();render()}
  else if(b.id==='snd'){st.snd=!st.snd;save();render()}
- else if(b.id==='play'){if(run)stop();else{if(st.clk[st.m]===1200)tone('whistle');run=setInterval(()=>{const m=st.m;if(st.clk[m]>0){st.clk[m]--;save()}if(st.clk[m]===0){stop();tone('whistle');show('F','PELUIT!',`Match ${m+1} selesai`,`Hitam ${score(m,'H')} – ${score(m,'P')} Putih`);render()}else{$('clock').textContent=fmt(st.clk[m]);$('clock').classList.toggle('last',st.clk[m]<=10)}},1000)}render()}
+ else if(b.id==='play'){if(run)stop();else{if(st.clk[st.m]===1200)tone('whistle');run=setInterval(()=>{const m=st.m;if(st.clk[m]>0){st.clk[m]--;save()}if(st.clk[m]===0){stop();tone('whistle');show('F','PELUIT!',`Match ${m+1} selesai`,`Hitam ${score(m,'H')} – ${score(m,'P')} Putih`);render()}else{$('clock').textContent=$('mC').textContent=fmt(st.clk[m]);$('clock').classList.toggle('last',st.clk[m]<=10)}},1000)}render()}
  else if(b.id==='rst'){stop();st.clk[st.m]=1200;save();render()}
  else if(b.id==='reset'){if(b.dataset.c){stop();const s=st.snd;st=fresh();st.snd=s;save();delete b.dataset.c;b.textContent='Reset semua skor';render()}else{b.dataset.c=1;b.textContent='Yakin? Ketuk lagi';setTimeout(()=>{delete b.dataset.c;b.textContent='Reset semua skor'},3000)}}
  else if(b.id==='copy'){navigator.clipboard.writeText(summary()).then(()=>$('msg').textContent='Hasil tersalin, siap ditempel ke WhatsApp.',()=>$('msg').textContent='Gagal menyalin di perangkat ini.')}
